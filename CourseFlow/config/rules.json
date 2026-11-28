@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "scan": {
+    "recursive": true,
+    "excluded_dir_names": [
+      ".git",
+      ".venv",
+      "venv",
+      "__pycache__",
+      ".pytest_cache",
+      ".mypy_cache",
+      "output",
+      "outputs"
+    ],
+    "ignored_name_prefixes": ["~$", ".~"],
+    "ignored_suffixes": [".tmp", ".part", ".crdownload"],
+    "allowed_suffixes": null
+  },
+  "classification": {
+    "mode": "multi_course",
+    "default_course_id": null,
+    "use_parent_context": true,
+    "chapter_mode": "chapter",
+    "allow_numeric_prefix": false,
+    "unit_patterns": {
+      "chapter": [
+        "第[ \\t]*(?P<unit>[0-9]+|[零〇一二两三四五六七八九十百千万]+)[ \\t]*章"
+      ],
+      "week": [
+        "第[ \\t]*(?P<unit>[0-9]+|[零〇一二两三四五六七八九十百千万]+)[ \\t]*周"
+      ]
+    },
+    "courses": {
+      "python": {"label": "Python", "aliases": ["python编程"]},
+      "math": {"label": "高数", "aliases": ["高等数学"]}
+    },
+    "type_keywords": {
+      "课件": ["课件", "讲义", "slides"],
+      "笔记": ["笔记", "课堂记录", "notes"],
+      "作业": ["作业", "习题", "homework"]
+    },
+    "extension_fallback": {".ppt": "课件", ".pptx": "课件", ".ipynb": "笔记"}
+  },
+  "coverage": {
+    "python": {
+      "units": [1, 2, 3, 4, 8, 9, 12, 13],
+      "material_types": ["课件", "笔记", "作业"]
+    },
+    "math": {
+      "units": [2, 7],
+      "material_types": ["课件", "笔记", "作业"]
+    }
+  }
+}
