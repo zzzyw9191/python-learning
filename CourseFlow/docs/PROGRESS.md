@@ -30,17 +30,21 @@
 | 项目解释器执行 `-X utf8 -m pip --no-color install --disable-pip-version-check --retries 1 --timeout 10 --index-url https://mirrors.tuna.tsinghua.edu.cn/pypi/web/simple -r requirements-dev.txt` | 一次性切换下载源后成功，未改 pip 配置。直接依赖为 NumPy 2.2.6、Matplotlib 3.10.8、pytest 8.4.2 |
 | 项目解释器执行 `-m pip check` | 通过，未发现依赖冲突 |
 | 项目解释器执行 `-X utf8 scripts/check_env.py` | 通过。Python 3.13.15、Tk/ttk 8.6.15。使用 Microsoft YaHei 在内存生成 Agg PNG，无缺字警告 |
-| 项目解释器执行 `-X utf8 -m pytest -q` | 最终一轮为 `6 passed in 0.25s`。验证样例配置、标注结构、生成复现、已有目录保护、同名内容差异及记录路径 |
+| 项目解释器执行 `-X utf8 -m pytest -q` | 补充并行规划后复测为 `6 passed in 0.23s`。验证样例配置、标注结构、生成复现、已有目录保护、同名内容差异及记录路径 |
 | 项目解释器执行 `-X utf8 -m compileall -q courseflow scripts samples tests` | 通过 |
 | 项目解释器执行 `-X utf8 samples/build_samples.py $sampleDestination`，用 `Get-ChildItem -File -Recurse -Force` 计数 | 在独立临时目录实际生成 38 个文件。另从人工标注表交叉核算单层记录数、计划计数和矩阵格数，无业务引擎结果 |
 | `git status --short --branch --untracked-files=all`、`git ls-files --others --exclude-standard -- .`、`git diff --check`、`git check-ignore -v` | 工程有 19 个新文件，仓库原有未跟踪作业仍在原处。确认虚拟环境、pytest 缓存、生成样例目录和输出已忽略 |
-| 项目解释器执行临时 Markdown 检查 | 7 份 Markdown 文件中 15 个相对链接均指向存在的文件 |
+| 项目解释器执行临时 Markdown 检查 | 7 份 Markdown 文件的表格格式及 20 个相对链接通过。路线图检查确认 6 批、12 项任务 |
 
 ### GitHub 同步范围
 
 本阶段使用现有 Python 学习仓库，路径为 `CourseFlow/`，分支为 `main`。GitHub CLI 确认当前账号为仓库管理员，默认分支为 `main`。提交前已核对本地和远端均指向 `bd3c1c28975e48108f1602e621368f3d532752f1`，暂存区起初为空。[现有 GitHub 仓库](https://github.com/zzzyw9191/python-learning)
 
 新增的子项目忽略规则覆盖开发环境、缓存、输出、个人资料目录、个人规则、凭据文件及私钥。使用 `git check-ignore -v` 验证 14 条代表路径，公开样例只包含合成文件名、内容标记与人工期望。提交和远端 HEAD 的核验结果见 Phase 0 阶段报告。
+
+### 六批开发规划补充
+
+保留 Phase 0–7 的验收记录。按六批安排依赖和独立 worktree，Phase 5 分为框架、三个业务页和集成五项。路线图记录各阶段的输入、输出、文件范围与批次合并关卡。架构文档补充执行结果、规则、运行清单、资料 CSV 与并行页的模拟输入。当前只更新规划，各并行阶段尚未启动。[路线图](ROADMAP.md) · [架构](ARCHITECTURE.md)
 
 ### 关键决定与未决项
 
