@@ -1,0 +1,515 @@
+{
+  "schema_version": 1,
+  "run_id": "run_20261128T000000_fixture",
+  "status": "partial_failure",
+  "plan_id": "courseflow-fixture-v1",
+  "source_root": "C:/CourseFlowFixture/source",
+  "output_root": "C:/CourseFlowFixture/output",
+  "rules": {
+    "classification": {
+      "allow_numeric_prefix": false,
+      "chapter_mode": "chapter",
+      "courses": {
+        "math": {
+          "aliases": [
+            "高等数学"
+          ],
+          "label": "高数"
+        },
+        "python": {
+          "aliases": [
+            "python编程"
+          ],
+          "label": "Python"
+        }
+      },
+      "default_course_id": null,
+      "extension_fallback": {
+        ".ipynb": "笔记",
+        ".ppt": "课件",
+        ".pptx": "课件"
+      },
+      "mode": "multi_course",
+      "type_keywords": {
+        "作业": [
+          "作业",
+          "习题",
+          "homework"
+        ],
+        "笔记": [
+          "笔记",
+          "课堂记录",
+          "notes"
+        ],
+        "课件": [
+          "课件",
+          "讲义",
+          "slides"
+        ]
+      },
+      "unit_patterns": {
+        "chapter": [
+          "第[ \\t]*(?P<unit>[0-9]+|[零〇一二两三四五六七八九十百千万]+)[ \\t]*章"
+        ],
+        "week": [
+          "第[ \\t]*(?P<unit>[0-9]+|[零〇一二两三四五六七八九十百千万]+)[ \\t]*周"
+        ]
+      },
+      "use_parent_context": true
+    },
+    "coverage": {
+      "math": {
+        "material_types": [
+          "课件",
+          "笔记",
+          "作业"
+        ],
+        "units": [
+          2,
+          7
+        ]
+      },
+      "python": {
+        "material_types": [
+          "课件",
+          "笔记",
+          "作业"
+        ],
+        "units": [
+          1,
+          2,
+          3,
+          4,
+          8,
+          9,
+          12,
+          13
+        ]
+      }
+    },
+    "scan": {
+      "allowed_suffixes": null,
+      "excluded_dir_names": [
+        ".git",
+        ".venv",
+        "venv",
+        "__pycache__",
+        ".pytest_cache",
+        ".mypy_cache",
+        "output",
+        "outputs"
+      ],
+      "ignored_name_prefixes": [
+        "~$",
+        ".~"
+      ],
+      "ignored_suffixes": [
+        ".tmp",
+        ".part",
+        ".crdownload"
+      ],
+      "recursive": true
+    },
+    "schema_version": 1
+  },
+  "scan_notices": [],
+  "records": [
+    {
+      "item": {
+        "file": {
+          "source_path": "C:/CourseFlowFixture/source/a/Python_第03章_作业.txt",
+          "relative_path": "a/Python_第03章_作业.txt",
+          "size_bytes": 28,
+          "mtime_ns": 1700000000000000000,
+          "suffix": ".txt"
+        },
+        "classification": {
+          "relative_path": "a/Python_第03章_作业.txt",
+          "course_id": "python",
+          "unit_number": 3,
+          "material_type": "作业",
+          "explicit_date": null,
+          "status": "ready",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 python（Python）"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 3（第03章）"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 作业（作业）"
+            }
+          ]
+        },
+        "effective_classification": {
+          "relative_path": "a/Python_第03章_作业.txt",
+          "course_id": "python",
+          "unit_number": 3,
+          "material_type": "作业",
+          "explicit_date": null,
+          "status": "ready",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 python（Python）"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 3（第03章）"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 作业（作业）"
+            }
+          ]
+        },
+        "decision": null,
+        "action": "copy",
+        "target_relative_path": "Python/第03章/作业/Python_第03章_作业.txt",
+        "source_sha256": "cf8a0e6f0d855d2b5ddd4ff2b317828d33b796de11dde7d9e55b07b67434b65e",
+        "duplicate_of": null
+      },
+      "status": "copied",
+      "finished_at": "2026-11-28T00:00:00+00:00",
+      "target_sha256": "cf8a0e6f0d855d2b5ddd4ff2b317828d33b796de11dde7d9e55b07b67434b65e",
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "item": {
+        "file": {
+          "source_path": "C:/CourseFlowFixture/source/b/Python_第03章_作业.txt",
+          "relative_path": "b/Python_第03章_作业.txt",
+          "size_bytes": 28,
+          "mtime_ns": 1700000000000000000,
+          "suffix": ".txt"
+        },
+        "classification": {
+          "relative_path": "b/Python_第03章_作业.txt",
+          "course_id": "python",
+          "unit_number": 3,
+          "material_type": "作业",
+          "explicit_date": null,
+          "status": "ready",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 python（Python）"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 3（第03章）"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 作业（作业）"
+            }
+          ]
+        },
+        "effective_classification": {
+          "relative_path": "b/Python_第03章_作业.txt",
+          "course_id": "python",
+          "unit_number": 3,
+          "material_type": "作业",
+          "explicit_date": null,
+          "status": "ready",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 python（Python）"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 3（第03章）"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「Python_第03章_作业」命中 作业（作业）"
+            }
+          ]
+        },
+        "decision": null,
+        "action": "skip_duplicate",
+        "target_relative_path": "Python/第03章/作业/Python_第03章_作业.txt",
+        "source_sha256": "cf8a0e6f0d855d2b5ddd4ff2b317828d33b796de11dde7d9e55b07b67434b65e",
+        "duplicate_of": "a/Python_第03章_作业.txt"
+      },
+      "status": "skipped_duplicate",
+      "finished_at": "2026-11-28T00:00:01+00:00",
+      "target_sha256": "cf8a0e6f0d855d2b5ddd4ff2b317828d33b796de11dde7d9e55b07b67434b65e",
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "item": {
+        "file": {
+          "source_path": "C:/CourseFlowFixture/source/c_已批准.txt",
+          "relative_path": "c_已批准.txt",
+          "size_bytes": 28,
+          "mtime_ns": 1700000000000000000,
+          "suffix": ".txt"
+        },
+        "classification": {
+          "relative_path": "c_已批准.txt",
+          "course_id": null,
+          "unit_number": null,
+          "material_type": "其他资料",
+          "explicit_date": null,
+          "status": "needs_review",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_MISSING",
+              "origin": "none",
+              "detail": "没有课程证据"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_MISSING",
+              "origin": "none",
+              "detail": "没有章节或周次证据"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_OTHER",
+              "origin": "none",
+              "detail": "没有具体类型证据，归入其他资料"
+            }
+          ]
+        },
+        "effective_classification": {
+          "relative_path": "c_已批准.txt",
+          "course_id": null,
+          "unit_number": null,
+          "material_type": "其他资料",
+          "explicit_date": null,
+          "status": "needs_review",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_MISSING",
+              "origin": "none",
+              "detail": "没有课程证据"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_MISSING",
+              "origin": "none",
+              "detail": "没有章节或周次证据"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_OTHER",
+              "origin": "none",
+              "detail": "没有具体类型证据，归入其他资料"
+            },
+            {
+              "field": "review",
+              "code": "REVIEW_APPROVE_PENDING",
+              "origin": "manual",
+              "detail": "用户批准复制到待确认区"
+            }
+          ]
+        },
+        "decision": {
+          "relative_path": "c_已批准.txt",
+          "action": "approve_pending",
+          "course_id": null,
+          "unit_number": null,
+          "material_type": null
+        },
+        "action": "copy",
+        "target_relative_path": "待确认/未识别课程/c_已批准.txt",
+        "source_sha256": "fc87e17b4dd72e967cc051c218298e8a0b542e774d1558fe178f2b6be3f9202d",
+        "duplicate_of": null
+      },
+      "status": "copied",
+      "finished_at": "2026-11-28T00:00:02+00:00",
+      "target_sha256": "fc87e17b4dd72e967cc051c218298e8a0b542e774d1558fe178f2b6be3f9202d",
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "item": {
+        "file": {
+          "source_path": "C:/CourseFlowFixture/source/d_待确认.txt",
+          "relative_path": "d_待确认.txt",
+          "size_bytes": 24,
+          "mtime_ns": 1700000000000000000,
+          "suffix": ".txt"
+        },
+        "classification": {
+          "relative_path": "d_待确认.txt",
+          "course_id": null,
+          "unit_number": null,
+          "material_type": "其他资料",
+          "explicit_date": null,
+          "status": "needs_review",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_MISSING",
+              "origin": "none",
+              "detail": "没有课程证据"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_MISSING",
+              "origin": "none",
+              "detail": "没有章节或周次证据"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_OTHER",
+              "origin": "none",
+              "detail": "没有具体类型证据，归入其他资料"
+            }
+          ]
+        },
+        "effective_classification": {
+          "relative_path": "d_待确认.txt",
+          "course_id": null,
+          "unit_number": null,
+          "material_type": "其他资料",
+          "explicit_date": null,
+          "status": "needs_review",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_MISSING",
+              "origin": "none",
+              "detail": "没有课程证据"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_MISSING",
+              "origin": "none",
+              "detail": "没有章节或周次证据"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_OTHER",
+              "origin": "none",
+              "detail": "没有具体类型证据，归入其他资料"
+            }
+          ]
+        },
+        "decision": null,
+        "action": "hold_review",
+        "target_relative_path": null,
+        "source_sha256": null,
+        "duplicate_of": null
+      },
+      "status": "held_review",
+      "finished_at": "2026-11-28T00:00:03+00:00",
+      "target_sha256": null,
+      "error_code": null,
+      "error_message": null
+    },
+    {
+      "item": {
+        "file": {
+          "source_path": "C:/CourseFlowFixture/source/e_Python_第02章_笔记.txt",
+          "relative_path": "e_Python_第02章_笔记.txt",
+          "size_bytes": 27,
+          "mtime_ns": 1700000000000000000,
+          "suffix": ".txt"
+        },
+        "classification": {
+          "relative_path": "e_Python_第02章_笔记.txt",
+          "course_id": "python",
+          "unit_number": 2,
+          "material_type": "笔记",
+          "explicit_date": null,
+          "status": "ready",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「e_Python_第02章_笔记」命中 python（Python）"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「e_Python_第02章_笔记」命中 2（第02章）"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「e_Python_第02章_笔记」命中 笔记（笔记）"
+            }
+          ]
+        },
+        "effective_classification": {
+          "relative_path": "e_Python_第02章_笔记.txt",
+          "course_id": "python",
+          "unit_number": 2,
+          "material_type": "笔记",
+          "explicit_date": null,
+          "status": "ready",
+          "evidence": [
+            {
+              "field": "course",
+              "code": "COURSE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「e_Python_第02章_笔记」命中 python（Python）"
+            },
+            {
+              "field": "unit",
+              "code": "UNIT_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「e_Python_第02章_笔记」命中 2（第02章）"
+            },
+            {
+              "field": "type",
+              "code": "TYPE_FILENAME",
+              "origin": "filename",
+              "detail": "文件名「e_Python_第02章_笔记」命中 笔记（笔记）"
+            }
+          ]
+        },
+        "decision": null,
+        "action": "copy",
+        "target_relative_path": "Python/第02章/笔记/e_Python_第02章_笔记.txt",
+        "source_sha256": "4123d2507c1e3095bd7031f3f8166d257a0ea3168300d1c5ee43714bd6ad8db1",
+        "duplicate_of": null
+      },
+      "status": "failed",
+      "finished_at": "2026-11-28T00:00:04+00:00",
+      "target_sha256": null,
+      "error_code": "SOURCE_MISSING",
+      "error_message": "源文件或所在目录已不存在（合成样例）"
+    }
+  ]
+}

@@ -34,10 +34,22 @@
 
 ## 并行分支与合并关卡
 
-1. 并行批次获准后，从同一个已验收基线为每个任务建独立分支和 worktree，例如 `codex/courseflow-phase-3` 与 `codex/courseflow-phase-5a` 各用不同目录。各用自己的测试临时目录和生成输出。当前主工作区继续用于协调与最终验收。
+1. 并行批次获准后，从同一个已验收基线为每个任务建独立分支和 worktree。各用自己的测试临时目录和生成输出。主工作区继续用于协调与最终验收。
 2. 并行任务按表中范围修改。公共模型、规则格式、运行清单和页面接口由集成人统一维护。确需变更时先列出受影响的生产者和消费者、修订契约和共享样例，经确认后更新基线并复测，避免多个任务同时改同一公共文件。各支线的验收证据先交集成人，由集成人统一更新 `PROGRESS.md`。
 3. 批内各任务先独立运行自己的测试并检查实际 diff。完成后在独立集成分支按批次关卡合并，运行全量 pytest、相关阶段回归和批次集成用例。发现冲突或回归时保留各分支，查明影响并重新验收。
 4. 汇总时分别记录原 Phase 编号、Phase 5 子编号、命令、结果和用户验收状态。只在相应关卡通过并获用户确认后合入主线或开始依赖阶段，保留各阶段记录。
+
+### Batch 3 文件所有权与测试边界
+
+三条支线均从 Phase 2 验收归档提交开始。路径相对 `CourseFlow/`。独立测试在各自 worktree 运行，使用 `tmp_path` 或同等隔离的临时目录，交给集成人的证据需注明所在提交。
+
+| 本地分支 | 独占修改范围 | 接口与独立测试 |
+|---|---|---|
+| `courseflow/phase3-reporting` | `courseflow/reporting/`、`tests/test_phase3.py` 或同名测试目录 | `summarize(RunResult) -> Statistics`、`build_report(RunResult, Statistics) -> list[Path]`。用合成 `RunResult` 和隔离运行检查 CSV、Markdown、图表、空数据、失败、待确认、覆盖分母和相对链接。只写报告产物 |
+| `courseflow/phase4-library` | `courseflow/library.py`、`tests/test_phase4.py` 或同名测试目录。验证入口在资料库模块内 | `load_library(run_dir)`、`search(entries, query)`、`resolve_open_path(run_dir, entry)`。只读复用 `load_run` 与现有 v1 夹具，在临时目录检查成功项、组合筛选、缺失、迁移和路径边界 |
+| `courseflow/phase5a-gui-shell` | `courseflow/gui/__init__.py`、`courseflow/gui/shell.py`、`tests/test_phase5a.py` 或同名测试目录 | 三个占位页面与假后台任务，检查页签、进度、错误、取消和 Tk 主线程边界。页面挂载和任务回调接口在 Batch 3 合并关卡评审冻结 |
+
+共享模型、阶段 0–2 核心模块与测试、`main.py`、规则、`tests/fixtures/manifest_v1.json` 和共享文档由集成人维护。支线发现共享契约问题时先提交变更提案。冻结的文件、测试断言和夹具按基线复用。合并关卡使用同一份 v1 清单交叉验证报告与资料库，并独立检查 GUI 框架。运行清单崩溃一致性及其他遗留验证按进度清单留证。[公共契约](ARCHITECTURE.md#phase-2-公共契约冻结) · [集成验证清单](PROGRESS.md#后续集成验证清单)
 
 ## 规则对照实验设计
 

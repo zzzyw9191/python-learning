@@ -266,6 +266,10 @@ def load_rules(path: Path) -> RulesConfig:
         source = path.read_text(encoding="utf-8-sig")
     except (OSError, UnicodeError) as exc:
         raise RulesError(f"无法读取规则文件 {path}（{exc}）") from exc
+    return _parse_rules(source)
+
+
+def _parse_rules(source: str) -> RulesConfig:
     try:
         raw = _decode_objects(json.loads(source, object_pairs_hook=_ObjectPairs))
     except RulesError:

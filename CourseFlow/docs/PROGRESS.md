@@ -1,5 +1,62 @@
 # CourseFlow 项目进度
 
+## 2026-11-28 · Phase 2
+
+Phase 1 报告级验收通过。已将 Phase 1 独立提交 `488e462c6ab80eb99cec18df291dfc89cc11233d` 同步到现有 Python 学习仓库的 `main`。GitHub `refs/heads/main` 与本地提交一致后才启动 Phase 2。用户确认 Phase 2 通过 ChatGPT 报告级验收，历史累计结果为 **111 passed、1 skipped、0 failed**。[Phase 1 GitHub 提交](https://github.com/zzzyw9191/python-learning/commit/488e462c6ab80eb99cec18df291dfc89cc11233d)
+
+### 实际修改文件
+
+| 文件 | 实现或更新 |
+|---|---|
+| `courseflow/core/planner.py` | 将扫描、分类和人工决策关联成只读计划。校验路径边界、按稳定顺序分配重名、判重和计算源哈希，验证导入计划的动作与目标 |
+| `courseflow/core/executor.py` | 在独立运行目录复核源和目标、校验临时副本并提交，记录逐项结果、部分失败、取消和运行日志 |
+| `courseflow/core/manifest.py` | 读写预览 JSON 与 v1 运行清单，校验字段和执行状态，支持在移动后的运行目录读取终态 |
+| `courseflow/config.py`、`main.py` | 从既有规则加载器抽出内部解析入口供快照复用。增加 `plan`、人工决策 JSON、计划导出、`apply --dry-run` 和 `apply --yes` |
+| `tests/test_phase2.py`、`tests/fixtures/manifest_v1.json` | 新增独立测试和固定合成 v1 清单。夹具覆盖正式复制、批准待确认、判重、留置和源缺失失败，溯源路径已替换为合成路径 |
+| `README.md`、`docs/ARCHITECTURE.md`、`samples/README.md`、`docs/PROGRESS.md` | 更新操作及复跑说明、规则与执行验证记录和归档状态 |
+
+### 设计决定
+
+- 预览和执行以 Phase 0 的 `Plan`、`PlanItem` 和 `RunResult` 等模型衔接，分类沿用 Phase 1。预览默认只读。需要传输计划时显式导出到源目录之外的新 JSON。待确认默认留置，用户批准后仍保留待确认分类。现有 `ReviewDecision` 用空编号表达人工选定无章节。
+- 判重仅限相同自然目标名下大小、SHA-256 一致的文件。不同内容使用稳定后缀，避开其他文件的自然名称。执行只在当前运行的原项已成功且目标复核通过时记为重复跳过。重复或并行执行各自创建新运行目录。
+- Windows 源文件以只读且不跟随最终链接的方式打开。目录句柄允许同目录写入和提交，并禁止正常重命名或删除工作路径组件。开发中额外关闭目录共享写权限的尝试触发 `WinError 32`，该轮为 19 项通过、25 项失败。恢复共享写权限后正常提交与禁止移动目录的测试均通过。
+- 材料写入同目标目录下的临时文件，验证内容并用不覆盖提交发布。已有目标或提交前抢占记作单项失败。清单逐项持久化，清单写入失败会停止后续处理。中断时已发布的副本可能领先于最后一版清单，由错误和运行目录供复核。
+
+### 实测与复跑
+
+在 Windows PowerShell 的 `CourseFlow` 目录执行，使用项目 Python 3.13.15。
+
+```powershell
+& '.\.venv\Scripts\python.exe' -X utf8 -m pytest -q -ra tests/test_phase2.py
+& '.\.venv\Scripts\python.exe' -X utf8 -m pytest -q -ra tests/test_phase0.py tests/test_phase1.py tests/test_phase2.py
+& '.\.venv\Scripts\python.exe' -X utf8 -m compileall -q main.py courseflow scripts samples tests
+& '.\.venv\Scripts\python.exe' -m pip check
+& '.\.venv\Scripts\python.exe' -X utf8 scripts/check_env.py
+```
+
+| 验证 | 实际结果 |
+|---|---|
+| Phase 2 独立测试 | 44 项通过 |
+| Phase 0、1、2 全量回归 | 111 项通过，1 项跳过。原 Phase 0 和 Phase 1 测试未修改 |
+| 归档时复跑同一全量回归命令 | 111 项通过、1 项跳过、0 项失败。跳过项仍为缺少 Windows 符号链接创建权限 |
+| 默认合成样例 | 20 项复制、1 项判重、11 项留置。核对 S25–S28 分配和实际复制结果 |
+| S05、S06、S16 人工操作 | 21 项复制、1 项判重、1 项用户跳过、9 项留置。批准的 S06 进入待确认区 |
+| 文件安全 | 原 38 个样例的路径、内容和修改时间一致。成功副本及重复项对应目标的 SHA-256 与源一致。验证已有目标、提交抢占、相同元数据下的源内容改变、源删除、Windows 独占文件句柄及目录联接 |
+| 运行、清单和 CLI | 验证取消、重复及并行执行、持久化中断、清单往返与迁移、只读预览和显式确认。编译、环境自检与依赖检查通过 |
+
+### 后续集成验证清单
+
+- [ ] 真实 Windows 符号链接。`test_real_symlinks_are_filtered` 因创建权限错误 1314 跳过。真实目录联接及受控重解析元数据用例已分别通过。
+- [ ] 真实课件。用户确认目录与允许使用范围后进行只读扫描，再将获准处理的样例复制到独立输出目录并核对源和清单。当前未执行。
+- [ ] 非 Windows 文件提交分支。在隔离样例上实机验证硬链接提交、目标抢占时不覆盖、失败后的状态和暂存文件清理。当前未执行。
+- [ ] 运行清单崩溃一致性。在合成输入上用独立进程验证副本发布之后、对应清单原子更新之前的进程中断窗口。此前只用受控写入失败验证了停止后续项、保留副本和 `load_run` 拒绝未完成清单，尚未实测该窗口内的真实进程中断。
+
+副本先由文件系统发布，清单随后更新。这两个动作之间若进程崩溃或写入失败，`materials/` 中可能存在已发布副本，而最后一版 `manifest.json` 仍显示 `running`、对应记录仍为 `planned`。只看清单会漏计副本，只看材料目录会把它误认作已持久化的成功项。后续集成验收要核对实际副本及哈希、最后一次持久化状态、后续文件未被复制，以及 `load_run` 拒绝该未完成清单。保留运行目录供人工复核。
+
+### 归档与并行准备
+
+本阶段独立提交及本节一并归档到现有 Python 学习仓库 `main`。以归档提交作为 Batch 3 三个本地分支的共同基线。冻结的接口及变更提案规则见 [架构](ARCHITECTURE.md#phase-2-公共契约冻结)，三条支线的文件所有权和集成边界见 [路线图](ROADMAP.md#batch-3-文件所有权与测试边界)。本轮只做归档和开发环境准备。
+
 ## 2026-11-28 · Phase 1
 
 用户已正式验收 Phase 0。本次从 `7b784ec516c0da3e5c6eda1010f79679d633db97` 开始 Phase 1。开发前 CourseFlow 工作区干净，Phase 0 全量基线为 6 项通过。Phase 1 完成自查后，用户明确确认报告级验收通过，允许在 GitHub 同步核验后进入 Phase 2。
@@ -42,6 +99,7 @@
 - 本阶段使用隔离合成目录。真实课件目录与使用范围仍待用户确认，真实资料尚未扫描。
 - 本地 Phase 1 自查通过。共享模型、样例规则和人工标注沿用 Phase 0 的版本。
 - 归档复跑 `python -X utf8 -m pytest -q -ra` 得到 67 项通过、1 项跳过。Phase 1 使用独立提交归档至现有 Python 学习仓库的 `main` 分支，提交范围为 `CourseFlow/`。
+- `git push origin HEAD:refs/heads/main` 成功，`git ls-remote --exit-code origin refs/heads/main` 核对远端为 `488e462c6ab80eb99cec18df291dfc89cc11233d`。暂存区检查确认提交仅包含预期的 10 个 CourseFlow 文件，忽略项和敏感信息检查通过，仓库内其他项目未纳入提交。[归档提交](https://github.com/zzzyw9191/python-learning/commit/488e462c6ab80eb99cec18df291dfc89cc11233d)
 
 ### 后续集成验证清单
 
