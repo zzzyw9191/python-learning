@@ -1,6 +1,6 @@
 # CourseFlow v2.0 架构与接口
 
-本文定义后续模块约定。已落地的共享类型在 [models.py](../courseflow/core/models.py)，业务函数签名用于后续实现。
+本文记录共享契约及各阶段接口。共享类型见 [models.py](../courseflow/core/models.py)。Phase 1 已实现规则加载、扫描、分类和对应命令，阶段验收状态见 [项目进度](PROGRESS.md)。
 
 ## 模块与数据流
 
@@ -17,7 +17,7 @@ main.py (CLI) / app.py (Tkinter)
 
 CLI 和 GUI 都只协调工作流。分类、规划及执行不依赖 Tkinter 或 Matplotlib。绘图通过报告模块使用离屏后端。GUI 工作线程执行扫描、哈希和复制，主线程通过队列和 `after()` 更新控件。参数、规则、修正或跳过决策一旦变化，旧计划失效。执行期间禁用重复启动，取消只在两项之间生效。
 
-| 阶段与模块 | 拟定接口 | 主要约定 |
+| 阶段与模块 | 接口 | 主要约定 |
 |---|---|---|
 | Phase 1 · `config` | `load_rules(path: Path) -> RulesConfig` | 校验版本、键、值、正则和引用，提供规范化后的 JSON 快照，错误附字段定位 |
 | Phase 1 · `core.scanner` | `scan(root: Path, options: ScanOptions) -> Iterator[FileRecord \| ScanNotice]` | 生成器逐条产出文件或诊断。调用方收集成 `ScanSnapshot` 用于预览。根不存在或不可访问时报入口错误，子项异常产出诊断并尽可能继续 |
@@ -33,6 +33,13 @@ CLI 和 GUI 都只协调工作流。分类、规划及执行不依赖 Tkinter �
 
 业务模块使用标准库与简单数据类。报告用字典计数、NumPy 构造覆盖矩阵或汇总大小数值、Matplotlib 出图。测试使用 pytest。Windows 优先，其他平台的应用文件打开行为及不覆盖提交语义另行验证。
 
+## Phase 1 实现
+
+- `load_rules` 从 UTF-8 JSON 构造 `RulesConfig`。规则映射和数组用只读对象保存，单位正则在加载时编译。`rules_json` 提供完整的规范化 JSON，后缀统一为小写。`scan_options` 将规则和调用方提供的项目根、排除路径及单层选项转换为既有 `ScanOptions`。字段错误返回带路径的 `RulesError`。
+- `scan` 逐条返回 `FileRecord` 或 `ScanNotice`。源目录入口失败时抛出 `ScanError`，无法读取的子目录或条目以诊断返回。项目、指定输出、当前虚拟环境与已知环境或缓存名称在下钻前排除。Windows 校验目录路径各组件的原始文件属性，枚举子项时使用不跟随链接的元数据判断重解析点。[Windows 文件属性](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-getfileattributesw) · [Python 目录条目](https://docs.python.org/3.13/library/os.html#os.DirEntry.stat)
+- `classify` 使用源相对路径，按课程、章或周、类型分别查找最近有证据的父目录。每个有效候选记录命中的别名、关键词或编号。数字前缀只在选定单位模式缺少显式证据时启用。日期从文件名的 `YYYY-MM-DD` 识别，重复的同一日期合并，多个不同有效日期留空并给出理由，非法日期也会生成诊断。
+- `main.py scan` 输出文件元数据、分类证据及过滤和错误计数。普通过滤及待确认项不影响退出状态。规则错误、源目录入口错误或任何扫描错误使退出码为 1。
+
 ## 字段、存储和计数口径
 
 - `FileRecord.source_path` 是验证后的绝对路径。源相对路径是整条数据流的键，内存用 `PurePosixPath`，JSON 使用正斜杠，读回后再按本机路径规则校验。后缀含点、转小写，`size_bytes` 单位为字节，`mtime_ns` 为纳秒。
@@ -45,7 +52,7 @@ CLI 和 GUI 都只协调工作流。分类、规划及执行不依赖 Tkinter �
 
 ## Phase 0 公共契约
 
-以下约定与 [models.py](../courseflow/core/models.py)、[rules.json](../config/rules.json) 作为冻结候选提交 Phase 0 验收。Phase 1、2 实现并验证读写，Batch 3 在同一契约上分支。
+以下约定与 [models.py](../courseflow/core/models.py)、[rules.json](../config/rules.json) 已通过 Phase 0 验收。Phase 1、2 按此契约实现并验证读写，Batch 3 在同一契约上分支。
 
 | 契约 | 固定格式、写入方与读取方 |
 |---|---|
@@ -74,7 +81,7 @@ CLI 和 GUI 都只协调工作流。分类、规划及执行不依赖 Tkinter �
 
 ## 规则 JSON 设计
 
-样例见 [rules.json](../config/rules.json)，采用 UTF-8。将来校验器拒绝未知版本、未知键、重复 JSON 键、类型不符、悬空 ID、无效正则或文件系统非法标签。错误定位到字段。包含类型集合约束、ID 唯一性、大小写等价重复、布尔值与整数类型区别。配置空列表及空字典按字段语义处理。
+样例见 [rules.json](../config/rules.json)，采用 UTF-8。Phase 1 校验器拒绝未知版本、未知键、重复 JSON 键、类型不符、悬空 ID、无效正则或文件系统非法标签。错误定位到字段。包含类型集合约束、ID 唯一性、大小写等价重复、布尔值与整数类型区别。配置空列表及空字典按字段语义处理。
 
 | 字段 | 格式与约束 |
 |---|---|

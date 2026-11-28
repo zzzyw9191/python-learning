@@ -1,6 +1,6 @@
 # CourseFlow v2.0 项目规格
 
-版本为 Phase 0 冻结候选，待用户验收。项目为《Python 编程》课程设计，首个验收平台为 Windows，开发基线为 Python 3.13。
+v2.0 规格经用户验收在 Phase 0 冻结。项目为《Python 编程》课程设计，首个验收平台为 Windows，开发基线为 Python 3.13。当前实现及验收状态见 [项目进度](PROGRESS.md)。
 
 ## 产品与使用流程
 
